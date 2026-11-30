@@ -230,6 +230,7 @@ def test_openapi_freezes_route_contract(client: TestClient) -> None:
         "/api/ak/bars/{symbol}",
         "/api/ak/runs",
         "/api/ak/health",
+        "/api/ak/indicators",
         "/api/ak/task",
         "/api/ak/task/run",
         "/api/ak/task/stop",

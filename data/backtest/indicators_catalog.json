@@ -1,0 +1,1129 @@
+{
+  "source": "backtrader",
+  "version": "1.9.78.123",
+  "count": 65,
+  "count_with_aliases": 129,
+  "indicators": [
+    {
+      "name": "CrossDown",
+      "aliases": [],
+      "category": "信号",
+      "module": "crossover",
+      "params": {},
+      "lines": [
+        "cross"
+      ],
+      "doc": "This indicator gives a signal if the 1st provided data crosses over the 2nd"
+    },
+    {
+      "name": "CrossOver",
+      "aliases": [],
+      "category": "信号",
+      "module": "crossover",
+      "params": {},
+      "lines": [
+        "crossover"
+      ],
+      "doc": "This indicator gives a signal if the provided datas (2) cross up or down."
+    },
+    {
+      "name": "CrossUp",
+      "aliases": [],
+      "category": "信号",
+      "module": "crossover",
+      "params": {},
+      "lines": [
+        "cross"
+      ],
+      "doc": "This indicator gives a signal if the 1st provided data crosses over the 2nd"
+    },
+    {
+      "name": "LaguerreFilter",
+      "aliases": [
+        "LAGF"
+      ],
+      "category": "其它",
+      "module": "lrsi",
+      "params": {
+        "period": 1,
+        "gamma": 0.5
+      },
+      "lines": [
+        "lfilter"
+      ],
+      "doc": "Defined by John F. Ehlers in `Cybernetic Analysis for Stock and Futures`,"
+    },
+    {
+      "name": "LaguerreRSI",
+      "aliases": [
+        "LRSI"
+      ],
+      "category": "其它",
+      "module": "lrsi",
+      "params": {
+        "period": 6,
+        "gamma": 0.5
+      },
+      "lines": [
+        "lrsi"
+      ],
+      "doc": "Defined by John F. Ehlers in `Cybernetic Analysis for Stock and Futures`,"
+    },
+    {
+      "name": "DetrendedPriceOscillator",
+      "aliases": [
+        "DPO"
+      ],
+      "category": "动量",
+      "module": "dpo",
+      "params": {
+        "period": 20,
+        "movav": "MovingAverageSimple"
+      },
+      "lines": [
+        "dpo"
+      ],
+      "doc": "Defined by Joe DiNapoli in his book *\"Trading with DiNapoli levels\"*"
+    },
+    {
+      "name": "KnowSureThing",
+      "aliases": [
+        "KST"
+      ],
+      "category": "动量",
+      "module": "kst",
+      "params": {
+        "rp1": 10,
+        "rp2": 15,
+        "rp3": 20,
+        "rp4": 30,
+        "rma1": 10,
+        "rma2": 10,
+        "rma3": 10,
+        "rma4": 10,
+        "rsignal": 9,
+        "rfactors": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "_rmovav": "SMA",
+        "_smovav": "SMA"
+      },
+      "lines": [
+        "kst",
+        "signal"
+      ],
+      "doc": "It is a \"summed\" momentum indicator. Developed by Martin Pring and"
+    },
+    {
+      "name": "Momentum",
+      "aliases": [],
+      "category": "动量",
+      "module": "momentum",
+      "params": {
+        "period": 12
+      },
+      "lines": [
+        "momentum"
+      ],
+      "doc": "Measures the change in price by calculating the difference between the"
+    },
+    {
+      "name": "PercentChange",
+      "aliases": [
+        "PctChange"
+      ],
+      "category": "动量",
+      "module": "percentchange",
+      "params": {
+        "period": 30
+      },
+      "lines": [
+        "pctchange"
+      ],
+      "doc": "Measures the perccentage change of the current value with respect to that"
+    },
+    {
+      "name": "PercentRank",
+      "aliases": [
+        "PctRank"
+      ],
+      "category": "动量",
+      "module": "percentrank",
+      "params": {
+        "period": 50,
+        "func": "<function PercentRank.<lambda> at 0x000001A19E83A160>"
+      },
+      "lines": [
+        "pctrank"
+      ],
+      "doc": "Measures the percent rank of the current value with respect to that of"
+    },
+    {
+      "name": "RateOfChange",
+      "aliases": [
+        "ROC"
+      ],
+      "category": "动量",
+      "module": "momentum",
+      "params": {
+        "period": 12
+      },
+      "lines": [
+        "roc"
+      ],
+      "doc": "Measures the ratio of change in prices over a period"
+    },
+    {
+      "name": "RateOfChange100",
+      "aliases": [
+        "ROC100"
+      ],
+      "category": "动量",
+      "module": "momentum",
+      "params": {
+        "period": 12
+      },
+      "lines": [
+        "roc100"
+      ],
+      "doc": "Measures the ratio of change in prices over a period with base 100"
+    },
+    {
+      "name": "RelativeMomentumIndex",
+      "aliases": [
+        "RMI"
+      ],
+      "category": "动量",
+      "module": "rmi",
+      "params": {
+        "period": 20,
+        "movav": "SmoothedMovingAverage",
+        "upperband": 70.0,
+        "lowerband": 30.0,
+        "safediv": false,
+        "safehigh": 100.0,
+        "safelow": 50.0,
+        "lookback": 5
+      },
+      "lines": [
+        "rsi"
+      ],
+      "doc": "Description:"
+    },
+    {
+      "name": "Trix",
+      "aliases": [
+        "TRIX"
+      ],
+      "category": "动量",
+      "module": "trix",
+      "params": {
+        "period": 15,
+        "_rocperiod": 1,
+        "_movav": "EMA"
+      },
+      "lines": [
+        "trix"
+      ],
+      "doc": "Defined by Jack Hutson in the 80s and shows the Rate of Change (%) or slope"
+    },
+    {
+      "name": "TrueStrengthIndicator",
+      "aliases": [
+        "TSI"
+      ],
+      "category": "动量",
+      "module": "tsi",
+      "params": {
+        "period1": 25,
+        "period2": 13,
+        "pchange": 1,
+        "_movav": "EMA"
+      },
+      "lines": [
+        "tsi"
+      ],
+      "doc": "The True Strength Indicators was first introduced in Stocks & Commodities"
+    },
+    {
+      "name": "AdaptiveMovingAverage",
+      "aliases": [
+        "KAMA",
+        "MovingAverageAdaptive"
+      ],
+      "category": "均线",
+      "module": "kama",
+      "params": {
+        "period": 30,
+        "fast": 2,
+        "slow": 30
+      },
+      "lines": [
+        "kama"
+      ],
+      "doc": "Defined by Perry Kaufman in his book `\"Smarter Trading\"`."
+    },
+    {
+      "name": "DicksonMovingAverage",
+      "aliases": [
+        "DMA",
+        "DicksonMA"
+      ],
+      "category": "均线",
+      "module": "dma",
+      "params": {
+        "period": 30,
+        "gainlimit": 50,
+        "hperiod": 7,
+        "_movav": "EMA",
+        "_hma": "HMA"
+      },
+      "lines": [
+        "dma"
+      ],
+      "doc": "By Nathan Dickson"
+    },
+    {
+      "name": "DoubleExponentialMovingAverage",
+      "aliases": [
+        "DEMA",
+        "MovingAverageDoubleExponential"
+      ],
+      "category": "均线",
+      "module": "dema",
+      "params": {
+        "period": 30,
+        "_movav": "EMA"
+      },
+      "lines": [
+        "dema"
+      ],
+      "doc": "DEMA was first time introduced in 1994, in the article \"Smoothing Data with"
+    },
+    {
+      "name": "ExponentialMovingAverage",
+      "aliases": [
+        "EMA",
+        "MovingAverageExponential"
+      ],
+      "category": "均线",
+      "module": "ema",
+      "params": {
+        "period": 30
+      },
+      "lines": [
+        "ema"
+      ],
+      "doc": "A Moving Average that smoothes data exponentially over time."
+    },
+    {
+      "name": "HullMovingAverage",
+      "aliases": [
+        "HMA",
+        "HullMA"
+      ],
+      "category": "均线",
+      "module": "hma",
+      "params": {
+        "period": 30,
+        "_movav": "WMA"
+      },
+      "lines": [
+        "hma"
+      ],
+      "doc": "By Alan Hull"
+    },
+    {
+      "name": "MovingAverageSimple",
+      "aliases": [
+        "SMA",
+        "SimpleMovingAverage"
+      ],
+      "category": "均线",
+      "module": "sma",
+      "params": {
+        "period": 30
+      },
+      "lines": [
+        "sma"
+      ],
+      "doc": "Non-weighted average of the last n periods"
+    },
+    {
+      "name": "SmoothedMovingAverage",
+      "aliases": [
+        "SMMA",
+        "WilderMA",
+        "MovingAverageSmoothed",
+        "MovingAverageWilder",
+        "ModifiedMovingAverage"
+      ],
+      "category": "均线",
+      "module": "smma",
+      "params": {
+        "period": 30
+      },
+      "lines": [
+        "smma"
+      ],
+      "doc": "Smoothing Moving Average used by Wilder in his 1978 book `New Concepts in"
+    },
+    {
+      "name": "TripleExponentialMovingAverage",
+      "aliases": [
+        "TEMA",
+        "MovingAverageTripleExponential"
+      ],
+      "category": "均线",
+      "module": "dema",
+      "params": {
+        "period": 30,
+        "_movav": "EMA"
+      },
+      "lines": [
+        "tema"
+      ],
+      "doc": "TEMA was first time introduced in 1994, in the article \"Smoothing Data with"
+    },
+    {
+      "name": "WeightedMovingAverage",
+      "aliases": [
+        "WMA",
+        "MovingAverageWeighted"
+      ],
+      "category": "均线",
+      "module": "wma",
+      "params": {
+        "period": 30
+      },
+      "lines": [
+        "wma"
+      ],
+      "doc": "A Moving Average which gives an arithmetic weighting to values with the"
+    },
+    {
+      "name": "ZeroLagExponentialMovingAverage",
+      "aliases": [
+        "ZLEMA",
+        "ZeroLagEma"
+      ],
+      "category": "均线",
+      "module": "zlema",
+      "params": {
+        "period": 30,
+        "_movav": "EMA"
+      },
+      "lines": [
+        "zlema"
+      ],
+      "doc": "The zero-lag exponential moving average (ZLEMA) is a variation of the EMA"
+    },
+    {
+      "name": "ZeroLagIndicator",
+      "aliases": [
+        "ZLIndicator",
+        "ZLInd",
+        "EC",
+        "ErrorCorrecting"
+      ],
+      "category": "均线",
+      "module": "zlind",
+      "params": {
+        "period": 30,
+        "gainlimit": 50,
+        "_movav": "EMA"
+      },
+      "lines": [
+        "ec"
+      ],
+      "doc": "By John Ehlers and Ric Way"
+    },
+    {
+      "name": "HeikinAshi",
+      "aliases": [],
+      "category": "形态",
+      "module": "heikinashi",
+      "params": {},
+      "lines": [
+        "ha_open",
+        "ha_high",
+        "ha_low",
+        "ha_close"
+      ],
+      "doc": "Heikin Ashi candlesticks in the forms of lines"
+    },
+    {
+      "name": "Ichimoku",
+      "aliases": [],
+      "category": "形态",
+      "module": "ichimoku",
+      "params": {
+        "tenkan": 9,
+        "kijun": 26,
+        "senkou": 52,
+        "senkou_lead": 26,
+        "chikou": 26
+      },
+      "lines": [
+        "tenkan_sen",
+        "kijun_sen",
+        "senkou_span_a",
+        "senkou_span_b",
+        "chikou_span"
+      ],
+      "doc": "Developed and published in his book in 1969 by journalist Goichi Hosoda"
+    },
+    {
+      "name": "DV2",
+      "aliases": [],
+      "category": "成交量",
+      "module": "dv2",
+      "params": {
+        "period": 252,
+        "maperiod": 2,
+        "_movav": "SMA"
+      },
+      "lines": [
+        "dv2"
+      ],
+      "doc": "RSI(2) alternative"
+    },
+    {
+      "name": "CommodityChannelIndex",
+      "aliases": [
+        "CCI"
+      ],
+      "category": "振荡器",
+      "module": "cci",
+      "params": {
+        "period": 20,
+        "factor": 0.015,
+        "movav": "MovingAverageSimple",
+        "upperband": 100.0,
+        "lowerband": -100.0
+      },
+      "lines": [
+        "cci"
+      ],
+      "doc": "Introduced by Donald Lambert in 1980 to measure variations of the"
+    },
+    {
+      "name": "PriceOscillator",
+      "aliases": [
+        "PriceOsc",
+        "AbsolutePriceOscillator",
+        "APO",
+        "AbsPriceOsc"
+      ],
+      "category": "振荡器",
+      "module": "priceoscillator",
+      "params": {
+        "period1": 12,
+        "period2": 26,
+        "_movav": "ExponentialMovingAverage"
+      },
+      "lines": [
+        "po"
+      ],
+      "doc": "Shows the difference between a short and long exponential moving"
+    },
+    {
+      "name": "RSI_EMA",
+      "aliases": [],
+      "category": "振荡器",
+      "module": "rsi",
+      "params": {
+        "period": 14,
+        "movav": "ExponentialMovingAverage",
+        "upperband": 70.0,
+        "lowerband": 30.0,
+        "safediv": false,
+        "safehigh": 100.0,
+        "safelow": 50.0,
+        "lookback": 1
+      },
+      "lines": [
+        "rsi"
+      ],
+      "doc": "Uses an ExponentialMovingAverage as described in Wikipedia"
+    },
+    {
+      "name": "RSI_SMA",
+      "aliases": [
+        "RSI_Cutler"
+      ],
+      "category": "振荡器",
+      "module": "rsi",
+      "params": {
+        "period": 14,
+        "movav": "MovingAverageSimple",
+        "upperband": 70.0,
+        "lowerband": 30.0,
+        "safediv": false,
+        "safehigh": 100.0,
+        "safelow": 50.0,
+        "lookback": 1
+      },
+      "lines": [
+        "rsi"
+      ],
+      "doc": "Uses a SimpleMovingAverage as described in Wikipedia and other soures"
+    },
+    {
+      "name": "RSI_Safe",
+      "aliases": [],
+      "category": "振荡器",
+      "module": "rsi",
+      "params": {
+        "period": 14,
+        "movav": "SmoothedMovingAverage",
+        "upperband": 70.0,
+        "lowerband": 30.0,
+        "safediv": true,
+        "safehigh": 100.0,
+        "safelow": 50.0,
+        "lookback": 1
+      },
+      "lines": [
+        "rsi"
+      ],
+      "doc": "Subclass of RSI which changes parameers ``safediv`` to ``True`` as the"
+    },
+    {
+      "name": "RelativeStrengthIndex",
+      "aliases": [
+        "RSI",
+        "RSI_SMMA",
+        "RSI_Wilder"
+      ],
+      "category": "振荡器",
+      "module": "rsi",
+      "params": {
+        "period": 14,
+        "movav": "SmoothedMovingAverage",
+        "upperband": 70.0,
+        "lowerband": 30.0,
+        "safediv": false,
+        "safehigh": 100.0,
+        "safelow": 50.0,
+        "lookback": 1
+      },
+      "lines": [
+        "rsi"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book *\"New Concepts in"
+    },
+    {
+      "name": "Stochastic",
+      "aliases": [
+        "StochasticSlow"
+      ],
+      "category": "振荡器",
+      "module": "stochastic",
+      "params": {
+        "period": 14,
+        "period_dfast": 3,
+        "movav": "MovingAverageSimple",
+        "upperband": 80.0,
+        "lowerband": 20.0,
+        "safediv": false,
+        "safezero": 0.0,
+        "period_dslow": 3
+      },
+      "lines": [
+        "percK",
+        "percD"
+      ],
+      "doc": "The regular (or slow version) adds an additional moving average layer and"
+    },
+    {
+      "name": "StochasticFast",
+      "aliases": [],
+      "category": "振荡器",
+      "module": "stochastic",
+      "params": {
+        "period": 14,
+        "period_dfast": 3,
+        "movav": "MovingAverageSimple",
+        "upperband": 80.0,
+        "lowerband": 20.0,
+        "safediv": false,
+        "safezero": 0.0
+      },
+      "lines": [
+        "percK",
+        "percD"
+      ],
+      "doc": "By Dr. George Lane in the 50s. It compares a closing price to the price"
+    },
+    {
+      "name": "StochasticFull",
+      "aliases": [],
+      "category": "振荡器",
+      "module": "stochastic",
+      "params": {
+        "period": 14,
+        "period_dfast": 3,
+        "movav": "MovingAverageSimple",
+        "upperband": 80.0,
+        "lowerband": 20.0,
+        "safediv": false,
+        "safezero": 0.0,
+        "period_dslow": 3
+      },
+      "lines": [
+        "percK",
+        "percD",
+        "percDSlow"
+      ],
+      "doc": "This version displays the 3 possible lines:"
+    },
+    {
+      "name": "UltimateOscillator",
+      "aliases": [],
+      "category": "振荡器",
+      "module": "ultimateoscillator",
+      "params": {
+        "p1": 7,
+        "p2": 14,
+        "p3": 28,
+        "upperband": 70.0,
+        "lowerband": 30.0
+      },
+      "lines": [
+        "uo"
+      ],
+      "doc": "# Buying Pressure = Close - TrueLow"
+    },
+    {
+      "name": "WilliamsAD",
+      "aliases": [],
+      "category": "振荡器",
+      "module": "williams",
+      "params": {},
+      "lines": [
+        "ad"
+      ],
+      "doc": "By Larry Williams. It does cumulatively measure if the price is"
+    },
+    {
+      "name": "WilliamsR",
+      "aliases": [],
+      "category": "振荡器",
+      "module": "williams",
+      "params": {
+        "period": 14,
+        "upperband": -20.0,
+        "lowerband": -80.0
+      },
+      "lines": [
+        "percR"
+      ],
+      "doc": "Developed by Larry Williams to show the relation of closing prices to"
+    },
+    {
+      "name": "DemarkPivotPoint",
+      "aliases": [],
+      "category": "枢轴",
+      "module": "pivotpoint",
+      "params": {
+        "open": false,
+        "close": false,
+        "_autoplot": true,
+        "level1": 0.382,
+        "level2": 0.618,
+        "level3": 1.0
+      },
+      "lines": [
+        "p",
+        "s1",
+        "r1"
+      ],
+      "doc": "Defines a level of significance by taking into account the average of price"
+    },
+    {
+      "name": "FibonacciPivotPoint",
+      "aliases": [],
+      "category": "枢轴",
+      "module": "pivotpoint",
+      "params": {
+        "open": false,
+        "close": false,
+        "_autoplot": true,
+        "level1": 0.382,
+        "level2": 0.618,
+        "level3": 1.0
+      },
+      "lines": [
+        "p",
+        "s1",
+        "s2",
+        "s3",
+        "r1",
+        "r2",
+        "r3"
+      ],
+      "doc": "Defines a level of significance by taking into account the average of price"
+    },
+    {
+      "name": "PivotPoint",
+      "aliases": [],
+      "category": "枢轴",
+      "module": "pivotpoint",
+      "params": {
+        "open": false,
+        "close": false,
+        "_autoplot": true
+      },
+      "lines": [
+        "p",
+        "s1",
+        "s2",
+        "r1",
+        "r2"
+      ],
+      "doc": "Defines a level of significance by taking into account the average of price"
+    },
+    {
+      "name": "AverageTrueRange",
+      "aliases": [
+        "ATR"
+      ],
+      "category": "波动",
+      "module": "atr",
+      "params": {
+        "period": 14,
+        "movav": "SmoothedMovingAverage"
+      },
+      "lines": [
+        "atr"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book *\"New Concepts in"
+    },
+    {
+      "name": "BollingerBands",
+      "aliases": [
+        "BBands"
+      ],
+      "category": "波动",
+      "module": "bollinger",
+      "params": {
+        "period": 20,
+        "devfactor": 2.0,
+        "movav": "MovingAverageSimple"
+      },
+      "lines": [
+        "mid",
+        "top",
+        "bot"
+      ],
+      "doc": "Defined by John Bollinger in the 80s. It measures volatility by defining"
+    },
+    {
+      "name": "HurstExponent",
+      "aliases": [
+        "Hurst"
+      ],
+      "category": "波动",
+      "module": "hurst",
+      "params": {
+        "period": 40,
+        "lag_start": null,
+        "lag_end": null
+      },
+      "lines": [
+        "hurst"
+      ],
+      "doc": "References:"
+    },
+    {
+      "name": "MeanDeviation",
+      "aliases": [
+        "MeanDev"
+      ],
+      "category": "波动",
+      "module": "deviation",
+      "params": {
+        "period": 20,
+        "movav": "MovingAverageSimple"
+      },
+      "lines": [
+        "meandev"
+      ],
+      "doc": "MeanDeviation (alias MeanDev)"
+    },
+    {
+      "name": "StandardDeviation",
+      "aliases": [
+        "StdDev"
+      ],
+      "category": "波动",
+      "module": "deviation",
+      "params": {
+        "period": 20,
+        "movav": "MovingAverageSimple",
+        "safepow": true
+      },
+      "lines": [
+        "stddev"
+      ],
+      "doc": "Calculates the standard deviation of the passed data for a given period"
+    },
+    {
+      "name": "TrueRange",
+      "aliases": [
+        "TR"
+      ],
+      "category": "波动",
+      "module": "atr",
+      "params": {},
+      "lines": [
+        "tr"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book New Concepts in"
+    },
+    {
+      "name": "Accum",
+      "aliases": [
+        "CumSum",
+        "CumulativeSum"
+      ],
+      "category": "算子",
+      "module": "basicops",
+      "params": {
+        "seed": 0.0
+      },
+      "lines": [
+        "accum"
+      ],
+      "doc": "Cummulative sum of the data values"
+    },
+    {
+      "name": "Highest",
+      "aliases": [
+        "MaxN"
+      ],
+      "category": "算子",
+      "module": "basicops",
+      "params": {
+        "period": 1
+      },
+      "lines": [
+        "highest"
+      ],
+      "doc": "Calculates the highest value for the data in a given period"
+    },
+    {
+      "name": "Lowest",
+      "aliases": [
+        "MinN"
+      ],
+      "category": "算子",
+      "module": "basicops",
+      "params": {
+        "period": 1
+      },
+      "lines": [
+        "lowest"
+      ],
+      "doc": "Calculates the lowest value for the data in a given period"
+    },
+    {
+      "name": "WeightedAverage",
+      "aliases": [
+        "AverageWeighted"
+      ],
+      "category": "算子",
+      "module": "basicops",
+      "params": {
+        "period": 1,
+        "coef": 1.0,
+        "weights": []
+      },
+      "lines": [
+        "av"
+      ],
+      "doc": "Calculates the weighted average of the given data over a period"
+    },
+    {
+      "name": "AroonDown",
+      "aliases": [],
+      "category": "趋势",
+      "module": "aroon",
+      "params": {
+        "period": 14,
+        "upperband": 70,
+        "lowerband": 30
+      },
+      "lines": [
+        "aroondown"
+      ],
+      "doc": "This is the AroonDown from the indicator AroonUpDown developed by Tushar"
+    },
+    {
+      "name": "AroonUp",
+      "aliases": [],
+      "category": "趋势",
+      "module": "aroon",
+      "params": {
+        "period": 14,
+        "upperband": 70,
+        "lowerband": 30
+      },
+      "lines": [
+        "aroonup"
+      ],
+      "doc": "This is the AroonUp from the indicator AroonUpDown developed by Tushar"
+    },
+    {
+      "name": "AroonUpDown",
+      "aliases": [
+        "AroonIndicator"
+      ],
+      "category": "趋势",
+      "module": "aroon",
+      "params": {
+        "period": 14,
+        "upperband": 70,
+        "lowerband": 30
+      },
+      "lines": [
+        "aroonup",
+        "aroondown"
+      ],
+      "doc": "Developed by Tushar Chande in 1995."
+    },
+    {
+      "name": "AverageDirectionalMovementIndex",
+      "aliases": [
+        "ADX"
+      ],
+      "category": "趋势",
+      "module": "directionalmove",
+      "params": {
+        "period": 14,
+        "movav": "SmoothedMovingAverage"
+      },
+      "lines": [
+        "adx"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book *\"New Concepts in"
+    },
+    {
+      "name": "DirectionalIndicator",
+      "aliases": [
+        "DI"
+      ],
+      "category": "趋势",
+      "module": "directionalmove",
+      "params": {
+        "period": 14,
+        "movav": "SmoothedMovingAverage"
+      },
+      "lines": [
+        "plusDI",
+        "minusDI"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book *\"New Concepts in"
+    },
+    {
+      "name": "MACD",
+      "aliases": [],
+      "category": "趋势",
+      "module": "macd",
+      "params": {
+        "period_me1": 12,
+        "period_me2": 26,
+        "period_signal": 9,
+        "movav": "ExponentialMovingAverage"
+      },
+      "lines": [
+        "macd",
+        "signal"
+      ],
+      "doc": "Moving Average Convergence Divergence. Defined by Gerald Appel in the 70s."
+    },
+    {
+      "name": "MACDHisto",
+      "aliases": [
+        "MACDHistogram"
+      ],
+      "category": "趋势",
+      "module": "macd",
+      "params": {
+        "period_me1": 12,
+        "period_me2": 26,
+        "period_signal": 9,
+        "movav": "ExponentialMovingAverage"
+      },
+      "lines": [
+        "macd",
+        "signal",
+        "histo"
+      ],
+      "doc": "Subclass of MACD which adds a \"histogram\" of the difference between the"
+    },
+    {
+      "name": "MinusDirectionalIndicator",
+      "aliases": [],
+      "category": "趋势",
+      "module": "directionalmove",
+      "params": {
+        "period": 14,
+        "movav": "SmoothedMovingAverage"
+      },
+      "lines": [
+        "minusDI"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book *\"New Concepts in"
+    },
+    {
+      "name": "ParabolicSAR",
+      "aliases": [
+        "PSAR"
+      ],
+      "category": "趋势",
+      "module": "psar",
+      "params": {
+        "period": 2,
+        "af": 0.02,
+        "afmax": 0.2
+      },
+      "lines": [
+        "psar"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book *\"New Concepts in"
+    },
+    {
+      "name": "PlusDirectionalIndicator",
+      "aliases": [],
+      "category": "趋势",
+      "module": "directionalmove",
+      "params": {
+        "period": 14,
+        "movav": "SmoothedMovingAverage"
+      },
+      "lines": [
+        "plusDI"
+      ],
+      "doc": "Defined by J. Welles Wilder, Jr. in 1978 in his book *\"New Concepts in"
+    },
+    {
+      "name": "Vortex",
+      "aliases": [],
+      "category": "趋势",
+      "module": "vortex",
+      "params": {
+        "period": 14
+      },
+      "lines": [
+        "vi_plus",
+        "vi_minus"
+      ],
+      "doc": "See:"
+    }
+  ]
+}

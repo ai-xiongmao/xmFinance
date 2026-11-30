@@ -21,5 +21,6 @@
 
 from data.backtest.feed import AkshareFeed
 from data.backtest.engine import run_backtest
+from data.backtest.commission import AshareCommission
 
-__all__ = ["AkshareFeed", "run_backtest"]
+__all__ = ["AkshareFeed", "run_backtest", "AshareCommission"]

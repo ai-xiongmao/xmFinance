@@ -361,3 +361,23 @@ def health(request: Request) -> dict[str, Any]:
     except (OSError, ValueError) as exc:
         raise HTTPException(status_code=500, detail=f"体检结果读取失败：{exc}") from exc
     return {"available": True, **payload}
+
+
+@router.get("/indicators", summary="backtrader 指标目录")
+def indicators() -> dict[str, Any]:
+    """读 ``data/backtest/indicators_catalog.json``。
+
+    指标目录是静态数据（由 ``python -m data.backtest.gen_indicators`` 生成），
+    供前端「指标目录」页与后续策略配置使用。这里直接读文件返回，不做计算。
+    """
+    path = Path(__file__).resolve().parents[2] / "data" / "backtest" / "indicators_catalog.json"
+    if not path.is_file():
+        raise HTTPException(
+            status_code=500,
+            detail="指标目录未生成，执行 python -m data.backtest.gen_indicators",
+        )
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(status_code=500, detail=f"指标目录读取失败：{exc}") from exc
+    return payload

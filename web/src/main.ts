@@ -17,6 +17,7 @@ import { state, storageGet, storageSet, type ViewName } from './state';
 import { createAkView } from './views/ak';
 import { createSearch } from './views/tdx/search';
 import { createTaskView } from './views/task';
+import { createIndicatorsView } from './views/indicators';
 import { ADJUST_OPTIONS, FREQ_OPTIONS } from './views/tdx/kline';
 import { createTdxView } from './views/tdx';
 
@@ -25,7 +26,7 @@ const SEARCH_PLACEHOLDER: Record<'tdx' | 'ak', string> = {
   ak: '过滤已同步标的（代码 / 名称），回车选中第一条',
 };
 
-const VIEWS: ViewName[] = ['tdx', 'ak', 'task'];
+const VIEWS: ViewName[] = ['tdx', 'ak', 'task', 'ind'];
 
 function main(): void {
   const tdxChart = createChart(
@@ -42,6 +43,7 @@ function main(): void {
   const tdx = createTdxView(tdxChart);
   const ak = createAkView(akChart);
   const task = createTaskView();
+  const ind = createIndicatorsView();
 
   const search = createSearch({
     onSelect: (symbol, name) => {
@@ -80,9 +82,10 @@ function main(): void {
 
     const wrap = $('#searchWrap');
     const input = $<HTMLInputElement>('#search');
-    if (view === 'task') {
+    if (view === 'task' || view === 'ind') {
       wrap.classList.add('hidden');
       task.leave();
+      ind.leave();
     } else {
       wrap.classList.remove('hidden');
       input.placeholder = SEARCH_PLACEHOLDER[view];
@@ -94,6 +97,7 @@ function main(): void {
 
     if (view === 'tdx') tdx.enter();
     else if (view === 'ak') ak.enter();
+    else if (view === 'ind') ind.enter();
     else task.enter();
   }
 
@@ -108,6 +112,7 @@ function main(): void {
     tdx.bind();
     ak.bind();
     task.bind();
+    ind.bind();
     search.bind();
 
     $$('#mainNav button').forEach((node) => {

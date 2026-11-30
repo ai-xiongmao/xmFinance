@@ -769,3 +769,96 @@ dl.kv dd.mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 11
   .mainnav button { padding: 5px 8px; font-size: 12px; }
   .doc-link, #statusText { display: none; }
 }
+
+/* ---------------- 指标目录 ---------------- */
+.ind-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-bottom: 24px;
+  height: 100%;
+  overflow: auto;
+}
+
+.ind-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.ind-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+
+.ind-filter {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--text);
+  outline: none;
+}
+.ind-filter:focus { border-color: var(--accent); }
+
+.ind-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ind-group-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ind-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 10px;
+}
+
+.ind-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ind-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ind-alias {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.ind-doc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.ind-params {
+  font-size: 11px;
+  color: var(--text);
+  opacity: .8;
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.ind-lines {
+  font-size: 11px;
+  color: var(--down);
+}

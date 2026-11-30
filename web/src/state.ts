@@ -2,7 +2,7 @@
 
 import type { Adjust, AkSymbol, OverviewResponse, SnapshotItem } from './api/types';
 
-export type ViewName = 'tdx' | 'ak' | 'task';
+export type ViewName = 'tdx' | 'ak' | 'task' | 'ind';
 
 export interface TdxState {
   symbol: string | null;

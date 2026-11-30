@@ -28,6 +28,7 @@ from typing import Any, Sequence
 import backtrader as bt
 from backtrader.analyzers import DrawDown, SharpeRatio, TradeAnalyzer
 
+from data.backtest.commission import AshareCommission
 from data.backtest.feed import AkshareFeed
 from data.core.config import Settings
 from data.store import Store
@@ -49,6 +50,7 @@ def run_backtest(
     cash: float = 1_000_000.0,
     adjust: str = "hfq",
     store: Store | None = None,
+    commission: bt.CommInfoBase | None = None,
     **cerebro_kwargs: Any,
 ) -> bt.Cerebro:
     """构造一个跑指定策略的 ``Cerebro``。
@@ -66,7 +68,10 @@ def run_backtest(
     adjust :
         复权口径，传给 ``AkshareFeed``。
     store :
-        数据源，缺省用 ``Settings.from_env()`` 现建。
+        数据源，缺省用 ``Settings.load()`` 现建。
+    commission :
+        佣金模型，缺省用 :class:`AshareCommission`（A 股万 2.5 + 印花税 + 过户费）。
+        传入 ``None`` 则清零（纯信号测试用）。
     **cerebro_kwargs :
         其余透传给 ``cerebro.addstrategy``。
     """
@@ -81,7 +86,10 @@ def run_backtest(
         cerebro.adddata(data, name=symbol)
 
     cerebro.broker.setcash(cash)
-    cerebro.broker.setcommission(commission=0.0)  # A 股佣金另配，先清零避免默认干扰
+    if commission is None:
+        cerebro.broker.setcommission(commission=0.0)
+    else:
+        cerebro.broker.addcommissioninfo(commission)
 
     cerebro.addanalyzer(SharpeRatio, _name="sharpe", timeframe=bt.TimeFrame.Days)
     cerebro.addanalyzer(DrawDown, _name="drawdown")

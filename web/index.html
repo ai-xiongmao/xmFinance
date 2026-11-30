@@ -21,6 +21,7 @@
     <button class="active" data-view="tdx" role="tab">通达信数据</button>
     <button data-view="ak" role="tab">AKShare 数据</button>
     <button data-view="task" role="tab">同步任务</button>
+    <button data-view="ind" role="tab">指标目录</button>
   </nav>
 
   <div class="search-wrap" id="searchWrap">
@@ -306,6 +307,18 @@
         </table>
       </div>
     </section>
+  </div>
+</main>
+
+<main class="view hidden" id="view-ind">
+  <div class="ind-wrap">
+    <div class="ind-head">
+      <h2>指标目录</h2>
+      <span id="indMeta" class="muted">—</span>
+    </div>
+    <input id="indFilter" class="ind-filter" type="search"
+           placeholder="按名称 / 别名过滤，如 SMA、MACD、布林、RSI" autocomplete="off" spellcheck="false" />
+    <div id="indList" class="ind-list"></div>
   </div>
 </main>
 

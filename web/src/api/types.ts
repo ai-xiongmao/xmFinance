@@ -328,3 +328,23 @@ export interface TaskResponse {
   note?: string;
   stopped?: { stopped: boolean; graceful?: boolean; pid?: number; reason?: string };
 }
+
+/* ---------------------------- 指标目录 ---------------------------- */
+
+export interface IndicatorItem {
+  name: string;
+  aliases: string[];
+  category: string;
+  module: string;
+  params: Record<string, unknown>;
+  lines: string[];
+  doc: string;
+}
+
+export interface IndicatorsResponse {
+  source: string;
+  version: string;
+  count: number;
+  count_with_aliases: number;
+  indicators: IndicatorItem[];
+}
