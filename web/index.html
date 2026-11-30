@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>本地行情中枢 · 通达信 + AKShare</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f8cff'/%3E%3Cpath d='M8 21l6-8 5 5 5-7' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">TDX</span>
+    <div class="brand-text">
+      <h1>本地行情中枢</h1>
+      <p class="sub" id="brandSub">只读数据服务</p>
+    </div>
+  </div>
+
+  <nav class="mainnav" id="mainNav" role="tablist">
+    <button class="active" data-view="tdx" role="tab">通达信数据</button>
+    <button data-view="ak" role="tab">AKShare 数据</button>
+    <button data-view="task" role="tab">同步任务</button>
+  </nav>
+
+  <div class="search-wrap" id="searchWrap">
+    <input id="search" type="search" placeholder="代码 / 名称 / 拼音首字母，如 600000、浦发、PFYH"
+           autocomplete="off" spellcheck="false" />
+    <div id="suggest" class="suggest hidden"></div>
+  </div>
+
+  <div class="status">
+    <span id="dot" class="dot pending"></span>
+    <span id="statusText">连接中…</span>
+    <a class="doc-link" href="/docs" target="_blank" rel="noreferrer">API 文档</a>
+  </div>
+</header>
+
+<!-- ==================== 视图一：通达信数据 ==================== -->
+<main class="layout view" id="view-tdx">
+  <aside class="side">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="snap" role="tab">行情快照</button>
+      <button class="tab" data-tab="blocks" role="tab">板块</button>
+    </div>
+
+    <div class="pane" id="pane-snap">
+      <div class="filters">
+        <select id="snapMarket">
+          <option value="">全部市场</option>
+          <option value="sh">沪市</option>
+          <option value="sz">深市</option>
+          <option value="bj">北交所</option>
+        </select>
+        <select id="snapType">
+          <option value="stock">股票</option>
+          <option value="index">指数</option>
+          <option value="fund">基金</option>
+          <option value="bond">债券</option>
+          <option value="">全部类型</option>
+        </select>
+        <button id="snapRefresh" class="icon-btn" title="强制重新扫描全市场日线">↻</button>
+      </div>
+      <div class="list-head snap-grid">
+        <span data-sort="code">代码</span>
+        <span>名称</span>
+        <button class="th-sort" data-sort="close">最新 <i></i></button>
+        <button class="th-sort active" data-sort="change_pct">涨跌幅 <i>↓</i></button>
+      </div>
+      <div class="list-body" id="snapList"></div>
+      <div class="list-foot" id="snapFoot">加载中…</div>
+    </div>
+
+    <div class="pane hidden" id="pane-blocks">
+      <div class="filters">
+        <input id="blockFilter" placeholder="过滤板块名称" />
+      </div>
+      <div class="list-body" id="blockList"></div>
+      <div class="list-foot" id="blockFoot"></div>
+    </div>
+  </aside>
+
+  <section class="main">
+    <div class="quote">
+      <div class="q-left">
+        <div class="q-name">
+          <span id="qName">—</span>
+          <span id="qSymbol" class="code">—</span>
+          <span class="src-tag">通达信离线</span>
+        </div>
+        <div class="q-price">
+          <span id="qClose">—</span>
+          <span id="qChange" class="chg">—</span>
+        </div>
+      </div>
+      <div class="q-grid" id="qGrid"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" id="freqSeg">
+        <button data-freq="day" class="active">日线</button>
+        <button data-freq="week">周线</button>
+        <button data-freq="month">月线</button>
+        <button data-freq="1min">1分</button>
+        <button data-freq="5min">5分</button>
+      </div>
+      <div class="seg" id="adjustSeg">
+        <button data-adjust="none">不复权</button>
+        <button data-adjust="qfq" class="active">前复权</button>
+        <button data-adjust="hfq">后复权</button>
+      </div>
+      <select id="rangeSel" class="plain">
+        <option value="250">近 1 年</option>
+        <option value="750" selected>近 3 年</option>
+        <option value="2500">近 10 年</option>
+        <option value="0">全部</option>
+      </select>
+      <div class="spacer"></div>
+      <span class="hint">滚轮缩放 · 拖动平移 · 双击复位</span>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="chart"></canvas>
+      <div id="tooltip" class="tooltip hidden"></div>
+      <div id="chartEmpty" class="empty">在左侧选择证券，或在上方搜索代码</div>
+    </div>
+
+    <div class="xdxr">
+      <div class="xdxr-head">
+        <h3>除权除息</h3>
+        <span id="xdxrCount" class="muted"></span>
+      </div>
+      <div class="xdxr-body" id="xdxrBody"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== 视图二：AKShare 数据 ==================== -->
+<main class="layout view hidden" id="view-ak">
+  <aside class="side">
+    <div class="filters">
+      <select id="akType">
+        <option value="">全部类型</option>
+        <option value="index">指数</option>
+        <option value="stock">股票</option>
+      </select>
+      <select id="akStatus">
+        <option value="">全部状态</option>
+        <option value="completed">已同步完成</option>
+        <option value="incomplete">未完成</option>
+        <option value="error">异常</option>
+        <option value="no_data">源无数据</option>
+      </select>
+      <button id="akRefresh" class="icon-btn" title="重新读取同步表">↻</button>
+    </div>
+    <div class="list-head ak-grid">
+      <span>代码</span>
+      <span>名称</span>
+      <button class="th-sort ak-sort active" data-sort="progress">进度 <i>↓</i></button>
+    </div>
+    <div class="list-body" id="akList"></div>
+    <div class="list-foot" id="akFoot">加载同步表…</div>
+  </aside>
+
+  <section class="main">
+    <div class="quote">
+      <div class="q-left">
+        <div class="q-name">
+          <span id="akName">—</span>
+          <span id="akDelisted" class="tag-delisted hidden">已退市</span>
+          <span id="akSymbol" class="code">—</span>
+          <span class="src-tag ak">AKShare</span>
+        </div>
+        <div class="q-price">
+          <span id="akClose">—</span>
+          <span id="akChange" class="chg">—</span>
+        </div>
+      </div>
+      <div class="q-grid" id="akGrid"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="seg" id="akRangeSeg">
+        <button data-limit="250">近 1 年</button>
+        <button data-limit="750" class="active">近 3 年</button>
+        <button data-limit="2500">近 10 年</button>
+        <button data-limit="0">全部</button>
+      </div>
+      <div class="seg" id="akAdjustSeg" title="价格口径：前复权以最新一根为基准，历史价按因子折算；后复权以首根为基准">
+        <button data-adjust="none">不复权</button>
+        <button data-adjust="qfq" class="active">前复权</button>
+        <button data-adjust="hfq">后复权</button>
+      </div>
+      <span class="hint" id="akUnitHint">成交量单位：—</span>
+      <div class="spacer"></div>
+      <span class="hint" id="akSrcHint">—</span>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas id="akChart"></canvas>
+      <div id="akTooltip" class="tooltip hidden"></div>
+      <div id="akEmpty" class="empty">在左侧选择已同步的标的</div>
+    </div>
+
+    <div class="xdxr">
+      <div class="xdxr-head">
+        <h3>同步详情</h3>
+        <span id="akDetailFlag" class="muted"></span>
+      </div>
+      <div class="xdxr-body" id="akDetailBody">
+        <div class="skeleton">选择左侧任一标的查看同步明细</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== 视图三：同步任务 ==================== -->
+<main class="view hidden" id="view-task">
+  <div class="task-wrap">
+    <div class="cards">
+      <section class="card">
+        <div class="card-head">
+          <h2>定时任务</h2>
+          <span id="taskBadge" class="badge">—</span>
+        </div>
+        <div class="task-state">
+          <span id="taskDot" class="dot"></span>
+          <div class="task-state-text">
+            <b id="taskStateText">读取中…</b>
+            <span id="taskStateSub" class="muted">—</span>
+          </div>
+          <button id="taskToggle" class="switch" role="switch" aria-checked="false">
+            <i></i><span>启用</span>
+          </button>
+        </div>
+
+        <div class="task-actions">
+          <label class="batch" title="只影响这一次手动执行；定时任务仍按配置的「单次最多标的数」推进">
+            <span>本次</span>
+            <select id="taskLimit"></select>
+          </label>
+          <button id="taskRun" class="primary">立即执行</button>
+          <button id="taskStop" class="ghost-btn" disabled>停止</button>
+          <span id="taskRunHint" class="muted"></span>
+        </div>
+
+        <div class="progress hidden" id="taskProgress">
+          <div class="progress-track"><i id="taskProgressBar"></i></div>
+          <span id="taskProgressText" class="muted">—</span>
+        </div>
+
+        <dl class="kv" id="taskKv"></dl>
+        <p class="note" id="taskNote"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>配置内容</h2>
+          <button id="cfgEditBtn" class="ghost-btn">编辑</button>
+        </div>
+        <dl class="kv" id="cfgKv"></dl>
+        <form id="cfgForm" class="cfg-form hidden">
+          <label>CRON 表达式（分 时 日 月 周）
+            <input name="cron" autocomplete="off" spellcheck="false" />
+          </label>
+          <label>请求间隔（秒）
+            <input name="interval" type="number" step="0.1" min="0.1" max="60" />
+          </label>
+          <label>单次深度（交易日，0=补到上市日）
+            <input name="chunk_days" type="number" min="0" step="1" />
+          </label>
+          <label>单次最多标的数
+            <input name="max_symbols_per_run" type="number" min="1" step="1" />
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="primary">保存</button>
+            <button type="button" id="cfgCancel">取消</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>本地数据</h2>
+          <span class="muted ellipsis" id="dbPath">—</span>
+        </div>
+        <dl class="kv" id="dataKv"></dl>
+      </section>
+    </div>
+
+    <section class="card runs-card">
+      <div class="card-head">
+        <h2>最近运行</h2>
+        <button id="runsRefresh" class="ghost-btn">刷新</button>
+      </div>
+      <div class="table-wrap">
+        <table class="runs-table" id="runsTable">
+          <thead>
+            <tr>
+              <th>#</th><th>触发</th><th>开始</th><th>结束</th>
+              <th class="num">标的</th><th class="num">写入行</th>
+              <th class="num">请求</th><th>状态</th><th>说明</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
