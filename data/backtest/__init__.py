@@ -8,6 +8,8 @@
   feed + strategy + broker + analyzer 串起来跑。
 * :mod:`data.backtest.indicators` —— 重新导出 backtrader 全部内置指标，
   并提供组合辅助（信号型策略的快捷入口）。
+* :mod:`data.backtest.commission` —— ``AshareCommission``，A 股佣金 + 印花税 + 过户费。
+* :mod:`data.backtest.constraints` —— ``AshareBroker``，A 股 T+1 与涨跌停约束。
 
 设计约束：
 
@@ -15,12 +17,11 @@
   约定」的适配与封装。
 * **零数据拷贝**：``AkshareFeed`` 直接吃 ``Store.bars()`` 返回的 DataFrame，
   不写 CSV 中转。
-* A 股的 T+1 / 涨跌停 / 单边印花税等约束，backtrader 原生佣金模型不覆盖，
-  后续在 :mod:`data.backtest.commission` 里单独补（本阶段先不做）。
 """
 
 from data.backtest.feed import AkshareFeed
 from data.backtest.engine import run_backtest
 from data.backtest.commission import AshareCommission
+from data.backtest.constraints import AshareBroker
 
-__all__ = ["AkshareFeed", "run_backtest", "AshareCommission"]
+__all__ = ["AkshareFeed", "run_backtest", "AshareCommission", "AshareBroker"]
